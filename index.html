@@ -51,7 +51,6 @@
       margin: 0 auto;
     }
 
-    /* Minimal Top Header */
     .topbar {
       display: flex;
       align-items: center;
@@ -109,7 +108,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Minimal Card */
     .card {
       background: var(--surface);
       border-radius: 16px;
@@ -135,7 +133,6 @@
       margin-bottom: 20px;
     }
 
-    /* Loading */
     .loader-box {
       text-align: center;
       padding: 48px 16px;
@@ -155,7 +152,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Form Controls */
     .form-group {
       margin-bottom: 14px;
     }
@@ -242,7 +238,6 @@
       display: block;
     }
 
-    /* Smooth Conditional Section */
     .conditional-panel {
       overflow: hidden;
       max-height: 0;
@@ -256,26 +251,25 @@
       max-height: 520px;
       opacity: 1;
       transform: translateY(0);
-      margin-top: 12px;
+      margin-bottom: 14px;
       padding: 14px;
       background: var(--bg);
       border-radius: var(--radius);
       border: 1px solid var(--border);
     }
 
-    .bootstrap-box {
-      margin-top: 12px;
-      padding: 12px;
+    .security-box {
+      padding: 14px;
       background: var(--warn-bg);
       border: 1px solid #fde68a;
-      border-radius: 10px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
     }
 
-    .bootstrap-box label {
+    .security-box label {
       color: var(--warn);
     }
 
-    /* Buttons */
     .btn {
       width: 100%;
       padding: 12px 16px;
@@ -316,7 +310,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Status & Info Boxes */
     .status-banner {
       padding: 14px;
       border-radius: var(--radius);
@@ -382,7 +375,6 @@
       text-align: right;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -444,10 +436,10 @@
       <!-- 3. Registration Form View -->
       <section id="viewRegister" class="card hidden">
         <h1 class="section-title">ลงทะเบียนพนักงาน</h1>
-        <p class="section-desc">กรอกข้อมูลให้ครบถ้วนเพื่อขออนุมัติสิทธิ์ใช้งาน</p>
+        <p class="section-desc">เลือกแบรนด์ที่สังกัดเพื่อกรอกข้อมูลเข้าใช้งาน</p>
 
         <form id="registerForm" novalidate>
-          <!-- Brand Dropdown -->
+          <!-- 1. Brand Dropdown -->
           <div class="form-group">
             <label for="brandSelect">แบรนด์ที่สังกัด <span class="req">*</span></label>
             <select id="brandSelect">
@@ -465,85 +457,82 @@
             <div id="errBrand" class="error-msg">กรุณาเลือกแบรนด์ที่สังกัด</div>
           </div>
 
-          <!-- Thai Name 50/50 -->
-          <div class="form-group">
-            <label>ชื่อ - นามสกุล (ภาษาไทย) <span class="req">*</span></label>
-            <div class="row-2">
-              <div>
-                <input type="text" id="firstNameTH" placeholder="ชื่อจริง" autocomplete="given-name" />
-                <div id="errFirstTH" class="error-msg">ภาษาไทยเท่านั้น</div>
-              </div>
-              <div>
-                <input type="text" id="lastNameTH" placeholder="นามสกุล" autocomplete="family-name" />
-                <div id="errLastTH" class="error-msg">ภาษาไทยเท่านั้น</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- English Name 50/50 -->
-          <div class="form-group">
-            <label>ชื่อ - นามสกุล (ภาษาอังกฤษ) <span class="req">*</span></label>
-            <div class="row-2">
-              <div>
-                <input type="text" id="firstNameEN" placeholder="First Name" />
-                <div id="errFirstEN" class="error-msg">ภาษาอังกฤษเท่านั้น</div>
-              </div>
-              <div>
-                <input type="text" id="lastNameEN" placeholder="Last Name" />
-                <div id="errLastEN" class="error-msg">ภาษาอังกฤษเท่านั้น</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Nickname Thai Only -->
-          <div class="form-group">
-            <label for="nicknameTH">ชื่อเล่น (ภาษาไทย) <span class="req">*</span></label>
-            <input type="text" id="nicknameTH" placeholder="เช่น นิว, ป๊อป" />
-            <div id="errNickname" class="error-msg">กรอกชื่อเล่นภาษาไทยเท่านั้น</div>
-          </div>
-
-          <!-- Phone -->
-          <div class="form-group">
-            <label for="phone">เบอร์โทรศัพท์ <span class="req">*</span></label>
-            <input type="tel" id="phone" maxlength="10" inputmode="numeric" placeholder="0812345678" />
-            <div id="errPhone" class="error-msg">ตัวเลข 10 หลัก ขึ้นต้นด้วย 0</div>
-          </div>
-
-          <!-- Email -->
-          <div class="form-group">
-            <label for="email">อีเมล <span class="req">*</span></label>
-            <input type="email" id="email" placeholder="example@email.com" autocomplete="email" />
-            <div id="errEmail" class="error-msg">รูปแบบอีเมลไม่ถูกต้อง</div>
-          </div>
-
-          <!-- Conditional Jaymart Panel -->
+          <!-- 2. Conditional Jaymart Position & Employee ID -->
           <div id="jaymartPanel" class="conditional-panel">
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom: 10px;">
               <label for="positionSelect">ตำแหน่งงาน (Jaymart) <span class="req">*</span></label>
               <select id="positionSelect">
                 <option value="">-- เลือกตำแหน่ง --</option>
-                <option value="Admin" id="optAdmin">Admin (จำกัด 1 บัญชี / อนุมัติอัตโนมัติ)</option>
+                <option value="Admin">Admin</option>
                 <option value="Manager">Manager</option>
                 <option value="Sale1">Sale1</option>
                 <option value="Sale2">Sale2</option>
                 <option value="Apple Expert">Apple Expert</option>
               </select>
-              <div id="adminAutoNote" class="hint hidden" style="color: var(--ok); font-weight: 600;">✓ ตำแหน่ง Admin ไม่ต้องกรอกรหัสลับ ระบบอนุมัติอัตโนมัติทันที</div>
               <div id="errPosition" class="error-msg">กรุณาเลือกตำแหน่งงาน</div>
             </div>
 
-            <div class="form-group" style="margin-bottom: 0;">
+            <div id="employeeIdGroup" class="form-group hidden" style="margin-bottom: 0;">
               <label for="employeeId">รหัสพนักงาน Jaymart <span class="req">*</span></label>
               <input type="text" id="employeeId" placeholder="กรอกรหัสพนักงาน" />
               <div id="errEmployeeId" class="error-msg">กรุณากรอกรหัสพนักงาน</div>
             </div>
+          </div>
 
-            <!-- Bootstrap Manager Key -->
-            <div id="bootstrapBox" class="bootstrap-box hidden">
-              <label for="bootstrapKey">รหัสลับตั้งต้นแอดมิน (Bootstrap Key) <span class="req">*</span></label>
-              <input type="password" id="bootstrapKey" placeholder="กรอกรหัสลับ" />
-              <div class="hint" style="color: var(--warn);">ยังไม่มี Manager ในระบบ — กรอกรหัสลับเพื่ออนุมัติสิทธิ์ทันที</div>
-              <div id="errBootstrap" class="error-msg">กรุณากรอกรหัสลับ</div>
+          <!-- 3. Security Key Box (Admin always / First Jaymart staff when no Active Manager) -->
+          <div id="bootstrapBox" class="security-box hidden">
+            <label for="bootstrapKey">รหัสความปลอดภัย <span class="req">*</span></label>
+            <input type="password" id="bootstrapKey" placeholder="กรอกรหัสความปลอดภัย" />
+            <div id="securityHint" class="hint" style="color: var(--warn);"></div>
+            <div id="errBootstrap" class="error-msg">กรุณากรอกรหัสความปลอดภัย</div>
+          </div>
+
+          <!-- 4. Personal Info Fields (Hidden when Admin is selected) -->
+          <div id="personalFields">
+            <div class="form-group">
+              <label>ชื่อ - นามสกุล (ภาษาไทย) <span class="req">*</span></label>
+              <div class="row-2">
+                <div>
+                  <input type="text" id="firstNameTH" placeholder="ชื่อจริง" autocomplete="given-name" />
+                  <div id="errFirstTH" class="error-msg">ภาษาไทยเท่านั้น</div>
+                </div>
+                <div>
+                  <input type="text" id="lastNameTH" placeholder="นามสกุล" autocomplete="family-name" />
+                  <div id="errLastTH" class="error-msg">ภาษาไทยเท่านั้น</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>ชื่อ - นามสกุล (ภาษาอังกฤษ) <span class="req">*</span></label>
+              <div class="row-2">
+                <div>
+                  <input type="text" id="firstNameEN" placeholder="First Name" />
+                  <div id="errFirstEN" class="error-msg">ภาษาอังกฤษเท่านั้น</div>
+                </div>
+                <div>
+                  <input type="text" id="lastNameEN" placeholder="Last Name" />
+                  <div id="errLastEN" class="error-msg">ภาษาอังกฤษเท่านั้น</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="nicknameTH">ชื่อเล่น (ภาษาไทย) <span class="req">*</span></label>
+              <input type="text" id="nicknameTH" placeholder="เช่น นิว, ป๊อป" />
+              <div id="errNickname" class="error-msg">กรอกชื่อเล่นภาษาไทยเท่านั้น</div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">เบอร์โทรศัพท์ <span class="req">*</span></label>
+              <input type="tel" id="phone" maxlength="10" inputmode="numeric" placeholder="0812345678" />
+              <div id="errPhone" class="error-msg">ตัวเลข 10 หลัก ขึ้นต้นด้วย 0</div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">อีเมล <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="example@email.com" autocomplete="email" />
+              <div id="errEmail" class="error-msg">รูปแบบอีเมลไม่ถูกต้อง</div>
             </div>
           </div>
 
@@ -606,7 +595,6 @@
       idToken: '',
       profile: null,
       hasActiveManager: true,
-      hasAdmin: false,
       staff: null
     };
 
@@ -676,6 +664,18 @@
     }
 
     function renderStaffTable(tableEl, staff) {
+      if (staff.Position === 'Admin') {
+        tableEl.innerHTML = [
+          ['แบรนด์', staff.Brand],
+          ['ตำแหน่ง', staff.Position],
+          ['LINE Name', staff.Display_Name || '-'],
+          ['สถานะ', staff.Status]
+        ]
+          .map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v || '-')}</td></tr>`)
+          .join('');
+        return;
+      }
+
       const fullNameTH = `${staff.First_Name_TH} ${staff.Last_Name_TH} (${staff.Nickname_TH})`;
       const fullNameEN = `${staff.First_Name_EN} ${staff.Last_Name_EN}`;
       const rows = [
@@ -724,7 +724,6 @@
         });
 
         state.hasActiveManager = !!res.hasActiveManager;
-        state.hasAdmin = !!res.hasAdmin;
         state.staff = res.staff || null;
 
         routeViewByStatus();
@@ -767,57 +766,52 @@
 
     let registerBound = false;
     function setupRegisterForm() {
-      const optAdmin = $('optAdmin');
-      if (optAdmin) {
-        optAdmin.disabled = state.hasAdmin;
-        optAdmin.textContent = state.hasAdmin
-          ? 'Admin (มีผู้ลงทะเบียนครบ 1 บัญชีแล้ว)'
-          : 'Admin (จำกัด 1 บัญชี / อนุมัติอัตโนมัติ)';
-      }
-
       if (registerBound) return;
       registerBound = true;
 
-      $('brandSelect').addEventListener('change', () => {
-        const brand = $('brandSelect').value;
-        setFieldError($('brandSelect'), $('errBrand'), false);
-
-        const isJaymart = brand === 'Jaymart';
-        $('jaymartPanel').classList.toggle('open', isJaymart);
-        if (!isJaymart) {
-          $('positionSelect').value = '';
-          $('employeeId').value = '';
-          $('bootstrapKey').value = '';
-          $('bootstrapBox').classList.add('hidden');
-          $('adminAutoNote').classList.add('hidden');
-        }
-        toggleBootstrapField();
-      });
-
-      $('positionSelect').addEventListener('change', toggleBootstrapField);
+      $('brandSelect').addEventListener('change', updateFormVisibility);
+      $('positionSelect').addEventListener('change', updateFormVisibility);
+      updateFormVisibility();
     }
 
-    function toggleBootstrapField() {
-      const isJaymart = $('brandSelect').value === 'Jaymart';
+    function updateFormVisibility() {
+      const brand = $('brandSelect').value;
       const pos = $('positionSelect').value;
-      const needBootstrap = isJaymart && pos !== '' && pos !== 'Admin' && !state.hasActiveManager;
-      $('bootstrapBox').classList.toggle('hidden', !needBootstrap);
-      $('adminAutoNote').classList.toggle('hidden', !(isJaymart && pos === 'Admin'));
+      const isJaymart = brand === 'Jaymart';
+      const isAdmin = isJaymart && pos === 'Admin';
+      const isJaymartStaff = isJaymart && pos !== '' && pos !== 'Admin';
+
+      setFieldError($('brandSelect'), $('errBrand'), false);
+
+      $('jaymartPanel').classList.toggle('open', isJaymart);
+      if (!isJaymart) {
+        $('positionSelect').value = '';
+        $('employeeId').value = '';
+      }
+
+      $('employeeIdGroup').classList.toggle('hidden', !isJaymartStaff);
+      $('personalFields').classList.toggle('hidden', isAdmin);
+
+      const needSecurityKey = isAdmin || (isJaymartStaff && !state.hasActiveManager);
+      $('bootstrapBox').classList.toggle('hidden', !needSecurityKey);
+
+      if (isAdmin) {
+        $('securityHint').textContent = 'กรอกรหัสความปลอดภัยเพื่อเปิดสิทธิ์ Admin (หากเคยผูกไว้กับเครื่องอื่น ระบบจะย้ายสิทธิ์มาเครื่องนี้ทันที)';
+      } else if (isJaymartStaff && !state.hasActiveManager) {
+        $('securityHint').textContent = 'ยังไม่มี Manager ในระบบ — กรอกรหัสความปลอดภัยเพื่อยืนยันสิทธิ์ทันที';
+      } else {
+        $('securityHint').textContent = '';
+        $('bootstrapKey').value = '';
+      }
     }
 
     $('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const brand = $('brandSelect').value.trim();
-      const firstNameTH = $('firstNameTH').value.trim();
-      const lastNameTH = $('lastNameTH').value.trim();
-      const firstNameEN = $('firstNameEN').value.trim();
-      const lastNameEN = $('lastNameEN').value.trim();
-      const nicknameTH = $('nicknameTH').value.trim();
-      const phone = $('phone').value.trim();
-      const email = $('email').value.trim();
-      const position = $('positionSelect').value.trim();
-      const employeeId = $('employeeId').value.trim();
+      const pos = $('positionSelect').value.trim();
+      const isJaymart = brand === 'Jaymart';
+      const isAdmin = isJaymart && pos === 'Admin';
       const bootstrapKey = $('bootstrapKey').value.trim();
 
       let valid = true;
@@ -828,6 +822,62 @@
       } else {
         setFieldError($('brandSelect'), $('errBrand'), false);
       }
+
+      if (isJaymart) {
+        if (!pos) {
+          setFieldError($('positionSelect'), $('errPosition'), true);
+          valid = false;
+        } else {
+          setFieldError($('positionSelect'), $('errPosition'), false);
+        }
+      }
+
+      if (isAdmin) {
+        if (!bootstrapKey) {
+          setFieldError($('bootstrapKey'), $('errBootstrap'), true);
+          valid = false;
+        } else {
+          setFieldError($('bootstrapKey'), $('errBootstrap'), false);
+        }
+
+        if (!valid) {
+          showToast('กรุณากรอกรหัสความปลอดภัย');
+          return;
+        }
+
+        const btn = $('btnSubmitReg');
+        btn.disabled = true;
+        btn.textContent = 'กำลังยืนยันสิทธิ์ Admin...';
+
+        try {
+          const res = await callApi('register', {
+            displayName: state.profile?.displayName || '',
+            brand: 'Jaymart',
+            position: 'Admin',
+            bootstrapKey
+          });
+          state.staff = res.staff;
+          showToast('เปิดใช้งานสิทธิ์ Admin สำเร็จ!');
+          setupResignView(res.staff);
+          showView('viewResign');
+        } catch (err) {
+          showToast(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'ส่งข้อมูลลงทะเบียน';
+        }
+        return;
+      }
+
+      // พนักงานทั่วไป (Jaymart Manager/Sale/Apple Expert หรือ PC)
+      const firstNameTH = $('firstNameTH').value.trim();
+      const lastNameTH = $('lastNameTH').value.trim();
+      const firstNameEN = $('firstNameEN').value.trim();
+      const lastNameEN = $('lastNameEN').value.trim();
+      const nicknameTH = $('nicknameTH').value.trim();
+      const phone = $('phone').value.trim();
+      const email = $('email').value.trim();
+      const employeeId = $('employeeId').value.trim();
 
       if (!firstNameTH || !RE_THAI.test(firstNameTH)) {
         setFieldError($('firstNameTH'), $('errFirstTH'), true);
@@ -878,14 +928,7 @@
         setFieldError($('email'), $('errEmail'), false);
       }
 
-      if (brand === 'Jaymart') {
-        if (!position) {
-          setFieldError($('positionSelect'), $('errPosition'), true);
-          valid = false;
-        } else {
-          setFieldError($('positionSelect'), $('errPosition'), false);
-        }
-
+      if (isJaymart) {
         if (!employeeId) {
           setFieldError($('employeeId'), $('errEmployeeId'), true);
           valid = false;
@@ -893,7 +936,7 @@
           setFieldError($('employeeId'), $('errEmployeeId'), false);
         }
 
-        if (position !== 'Admin' && !state.hasActiveManager && !bootstrapKey) {
+        if (!state.hasActiveManager && !bootstrapKey) {
           setFieldError($('bootstrapKey'), $('errBootstrap'), true);
           valid = false;
         } else {
@@ -921,8 +964,8 @@
           nicknameTH,
           phone,
           email,
-          position: brand === 'Jaymart' ? position : 'PC',
-          employeeId: brand === 'Jaymart' ? employeeId : '-',
+          position: isJaymart ? pos : 'PC',
+          employeeId: isJaymart ? employeeId : '-',
           bootstrapKey
         });
 
