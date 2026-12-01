@@ -7,9 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Jaymart Mobile — ลงทะเบียนพนักงาน</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     :root {
@@ -38,7 +36,7 @@
     }
 
     body {
-      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', 'Thonburi', 'Noto Sans Thai', 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -556,6 +554,14 @@
         <button type="button" id="btnClosePending" class="btn btn-secondary">ปิดหน้าต่าง</button>
       </section>
 
+      <!-- 4.5 Success Auto-Close View -->
+      <section id="viewSuccess" class="card hidden" style="text-align: center; padding: 36px 20px;">
+        <div style="font-size: 2.4rem; margin-bottom: 10px;">✅</div>
+        <h2 id="successTitle" class="section-title" style="margin-bottom: 6px;">ดำเนินการสำเร็จ</h2>
+        <p id="successDesc" class="section-desc" style="margin-bottom: 20px;">กำลังปิดหน้าต่าง...</p>
+        <button type="button" id="btnCloseSuccess" class="btn btn-secondary">ปิดหน้าต่าง</button>
+      </section>
+
       <!-- 5. Resign View -->
       <section id="viewResign" class="card hidden">
         <h1 class="section-title">แจ้งความประสงค์ลาออก</h1>
@@ -606,7 +612,7 @@
     const $ = (id) => document.getElementById(id);
 
     function showView(viewId) {
-      ['viewLoading', 'viewError', 'viewRegister', 'viewPending', 'viewResign'].forEach((id) => {
+      ['viewLoading', 'viewError', 'viewRegister', 'viewPending', 'viewSuccess', 'viewResign'].forEach((id) => {
         $(id).classList.toggle('hidden', id !== viewId);
       });
     }
@@ -694,6 +700,30 @@
         .join('');
     }
 
+    const CACHE_KEY = 'jm_staff_cache_v1';
+
+    function readCache(uid) {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.uid === uid ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeCache(uid, data) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          uid,
+          hasActiveManager: !!data.hasActiveManager,
+          staff: data.staff || null,
+          ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+
     async function initApp() {
       showView('viewLoading');
       try {
@@ -703,28 +733,39 @@
           return;
         }
 
-        const [profile, idToken] = await Promise.all([
-          liff.getProfile(),
-          Promise.resolve(liff.getIDToken())
-        ]);
-
-        if (!idToken) {
+        const idToken = liff.getIDToken();
+        const decoded = liff.getDecodedIDToken() || {};
+        if (!idToken || !decoded.sub) {
           throw new Error('ไม่พบ ID Token กรุณาเปิดผ่านแอป LINE และเปิดสิทธิ์ openid ใน LIFF');
         }
 
+        const profile = {
+          userId: decoded.sub,
+          displayName: decoded.name || 'LINE User',
+          pictureUrl: decoded.picture || ''
+        };
         state.profile = profile;
         state.idToken = idToken;
 
         if (profile.pictureUrl) $('profileImg').src = profile.pictureUrl;
-        $('profileName').textContent = profile.displayName || 'LINE User';
+        $('profileName').textContent = profile.displayName;
         $('profilePill').classList.remove('hidden');
 
+        // แสดงหน้าจอจากแคชทันที (ถ้ามี) แล้วอัปเดตข้อมูลล่าสุดเบื้องหลัง
+        const cached = readCache(profile.userId);
+        if (cached) {
+          state.hasActiveManager = cached.hasActiveManager;
+          state.staff = cached.staff;
+          routeViewByStatus();
+        }
+
         const res = await callApi('check_status', {
-          displayName: profile.displayName || ''
+          displayName: profile.displayName
         });
 
         state.hasActiveManager = !!res.hasActiveManager;
         state.staff = res.staff || null;
+        writeCache(profile.userId, res);
 
         routeViewByStatus();
       } catch (err) {
@@ -857,9 +898,8 @@
             bootstrapKey
           });
           state.staff = res.staff;
-          showToast('เปิดใช้งานสิทธิ์ Admin สำเร็จ!');
-          setupResignView(res.staff);
-          showView('viewResign');
+          writeCache(state.profile.userId, { hasActiveManager: state.hasActiveManager, staff: res.staff });
+          showSuccessAndClose('เปิดใช้งานสิทธิ์ Admin สำเร็จ', 'ระบบเปิดเมนูให้คุณเรียบร้อยแล้ว กำลังปิดหน้าต่าง...');
         } catch (err) {
           showToast(err.message);
         } finally {
@@ -970,14 +1010,11 @@
         });
 
         state.staff = res.staff;
+        writeCache(state.profile.userId, { hasActiveManager: state.hasActiveManager, staff: res.staff });
         if (res.autoApproved) {
-          showToast('ลงทะเบียนและอนุมัติสิทธิ์อัตโนมัติสำเร็จ!');
-          setupResignView(res.staff);
-          showView('viewResign');
+          showSuccessAndClose('ลงทะเบียนและอนุมัติสิทธิ์สำเร็จ', 'ระบบเปิดใช้งาน Rich Menu ให้คุณเรียบร้อยแล้ว กำลังปิดหน้าต่าง...');
         } else {
-          showToast('ส่งข้อมูลลงทะเบียนเรียบร้อย');
-          renderStaffTable($('pendingInfoTable'), res.staff);
-          showView('viewPending');
+          showSuccessAndClose('ส่งข้อมูลลงทะเบียนเรียบร้อย', 'กรุณารอ Manager อนุมัติผ่านแชท LINE กำลังปิดหน้าต่าง...');
         }
       } catch (err) {
         showToast(err.message);
@@ -1036,8 +1073,8 @@
       try {
         const res = await callApi('resign', { resignDate });
         state.staff = res.staff;
-        showToast(res.message || 'บันทึกการแจ้งลาออกเรียบร้อยแล้ว');
-        setupResignView(res.staff);
+        writeCache(state.profile.userId, { hasActiveManager: state.hasActiveManager, staff: res.staff });
+        showSuccessAndClose('บันทึกการแจ้งลาออกเรียบร้อย', res.message || 'กำลังปิดหน้าต่าง...');
       } catch (err) {
         showToast(err.message);
       } finally {
@@ -1045,6 +1082,13 @@
         btn.textContent = 'ยืนยันการแจ้งลาออก';
       }
     });
+
+    function showSuccessAndClose(title, desc) {
+      $('successTitle').textContent = title;
+      $('successDesc').textContent = desc;
+      showView('viewSuccess');
+      setTimeout(closeLiffWindow, 1300);
+    }
 
     function closeLiffWindow() {
       if (liff.isInClient()) {
@@ -1055,10 +1099,11 @@
     }
 
     $('btnClosePending').addEventListener('click', closeLiffWindow);
+    $('btnCloseSuccess').addEventListener('click', closeLiffWindow);
     $('btnCloseResign').addEventListener('click', closeLiffWindow);
     $('btnRetry').addEventListener('click', initApp);
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    initApp();
   </script>
 </body>
 </html>
