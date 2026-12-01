@@ -546,11 +546,13 @@
             <label for="positionSelect">ตำแหน่งงาน (เฉพาะ Jaymart) <span class="req">*</span></label>
             <select id="positionSelect">
               <option value="">-- เลือกตำแหน่ง --</option>
+              <option value="Admin" id="optAdmin">Admin (จำกัด 1 บัญชี / อนุมัติอัตโนมัติ)</option>
               <option value="Manager">Manager</option>
               <option value="Sale1">Sale1</option>
               <option value="Sale2">Sale2</option>
               <option value="Apple Expert">Apple Expert</option>
             </select>
+            <div id="adminAutoNote" class="hint hidden" style="color: var(--ok); font-weight: 600;">✓ ตำแหน่ง Admin ไม่ต้องกรอกรหัสลับ ระบบอนุมัติเข้าใช้งานให้อัตโนมัติทันที</div>
             <div id="errPosition" class="error-msg">กรุณาเลือกตำแหน่งงาน</div>
           </div>
 
@@ -622,7 +624,7 @@
     // CONFIGURATION — แก้ไขค่า 2 ตัวนี้ก่อนอัปโหลดขึ้น GitHub Pages
     // =========================================================================
     const APP_CONFIG = {
-      LIFF_ID: 'YOUR_LIFF_ID',
+      LIFF_ID: '2012891360-NNdOkJRc',
       GAS_WEBAPP_URL: 'https://script.google.com/macros/s/AKfycbx1NB75Aoogj0pBN1am2tYe9QYKZ6ZxjV7xRQGmxUcpC743Xb1FnakEkKS7o_OtDV5V/exec'
     };
 
@@ -631,6 +633,7 @@
       idToken: '',
       profile: null,
       hasActiveManager: true,
+      hasAdmin: false,
       staff: null
     };
 
@@ -754,6 +757,7 @@
         });
 
         state.hasActiveManager = !!res.hasActiveManager;
+        state.hasAdmin = !!res.hasAdmin;
         state.staff = res.staff || null;
 
         routeViewByStatus();
@@ -817,14 +821,22 @@
         });
       });
 
+      const optAdmin = $('optAdmin');
+      if (optAdmin) {
+        optAdmin.disabled = state.hasAdmin;
+        optAdmin.textContent = state.hasAdmin
+          ? 'Admin (มีผู้ลงทะเบียนครบ 1 บัญชีแล้ว)'
+          : 'Admin (จำกัด 1 บัญชี / อนุมัติอัตโนมัติ)';
+      }
       $('positionSelect').addEventListener('change', toggleBootstrapField);
     }
 
     function toggleBootstrapField() {
       const isJaymart = $('brandInput').value === 'Jaymart';
-      const isManager = $('positionSelect').value === 'Manager';
-      const needBootstrap = isJaymart && isManager && !state.hasActiveManager;
+      const pos = $('positionSelect').value;
+      const needBootstrap = isJaymart && pos === 'Manager' && !state.hasActiveManager;
       $('bootstrapBox').classList.toggle('hidden', !needBootstrap);
+      $('adminAutoNote').classList.toggle('hidden', !(isJaymart && pos === 'Admin'));
     }
 
     // Submit Registration
@@ -951,7 +963,7 @@
 
         state.staff = res.staff;
         if (res.autoApproved) {
-          showToast('อนุมัติสิทธิ์ Manager แอดมินคนแรกสำเร็จ!');
+          showToast('ลงทะเบียนและอนุมัติสิทธิ์อัตโนมัติสำเร็จ!');
           setupResignView(res.staff);
           showView('viewResign');
         } else {
