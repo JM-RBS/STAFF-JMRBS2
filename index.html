@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Jaymart Mobile — ลงทะเบียนพนักงาน</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -538,7 +541,7 @@
             <!-- Bootstrap Manager Key -->
             <div id="bootstrapBox" class="bootstrap-box hidden">
               <label for="bootstrapKey">รหัสลับตั้งต้นแอดมิน (Bootstrap Key) <span class="req">*</span></label>
-              <input type="password" id="bootstrapKey" placeholder="รหัสลับสำหรับ Manager คนแรก" />
+              <input type="password" id="bootstrapKey" placeholder="กรอกรหัสลับ" />
               <div class="hint" style="color: var(--warn);">ยังไม่มี Manager ในระบบ — กรอกรหัสลับเพื่ออนุมัติสิทธิ์ทันที</div>
               <div id="errBootstrap" class="error-msg">กรุณากรอกรหัสลับ</div>
             </div>
@@ -797,7 +800,7 @@
     function toggleBootstrapField() {
       const isJaymart = $('brandSelect').value === 'Jaymart';
       const pos = $('positionSelect').value;
-      const needBootstrap = isJaymart && pos === 'Manager' && !state.hasActiveManager;
+      const needBootstrap = isJaymart && pos !== '' && pos !== 'Admin' && !state.hasActiveManager;
       $('bootstrapBox').classList.toggle('hidden', !needBootstrap);
       $('adminAutoNote').classList.toggle('hidden', !(isJaymart && pos === 'Admin'));
     }
@@ -890,7 +893,7 @@
           setFieldError($('employeeId'), $('errEmployeeId'), false);
         }
 
-        if (position === 'Manager' && !state.hasActiveManager && !bootstrapKey) {
+        if (position !== 'Admin' && !state.hasActiveManager && !bootstrapKey) {
           setFieldError($('bootstrapKey'), $('errBootstrap'), true);
           valid = false;
         } else {
