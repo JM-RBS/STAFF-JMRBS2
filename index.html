@@ -3,32 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Jaymart Mobile — ระบบลงทะเบียนและจัดการสิทธิ์พนักงาน</title>
+  <title>Jaymart Mobile — ลงทะเบียนพนักงาน</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     :root {
-      --jm-red: #d91b24;
-      --jm-red-dark: #b01219;
-      --jm-red-soft: #fff1f2;
-      --slate-900: #0f172a;
-      --slate-700: #334155;
-      --slate-500: #64748b;
-      --slate-300: #cbd5e1;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ok: #16a34a;
-      --ok-soft: #f0fdf4;
-      --warn: #d97706;
-      --warn-soft: #fffbeb;
+      --accent: #d91b24;
+      --accent-hover: #b9151d;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-focus: #111827;
+      --surface: #ffffff;
+      --bg: #f9fafb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
       --err: #dc2626;
-      --err-soft: #fef2f2;
-      --radius: 16px;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --err-bg: #fef2f2;
+      --radius: 12px;
     }
 
     * {
@@ -41,82 +37,81 @@
     body {
       font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
-      color: var(--slate-900);
+      color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
-      padding-bottom: 32px;
+      padding: 16px 14px 36px;
     }
 
-    .topbar {
-      background: linear-gradient(135deg, var(--jm-red) 0%, var(--jm-red-dark) 100%);
-      color: #ffffff;
-      padding: 20px 16px 28px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 6px 20px rgba(217, 27, 36, 0.25);
-    }
-
-    .topbar-inner {
-      max-width: 520px;
+    .container {
+      max-width: 460px;
       margin: 0 auto;
+    }
+
+    /* Minimal Top Header */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 4px 2px 16px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.15rem;
+      font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 0.82rem;
-      opacity: 0.9;
-      margin-top: 2px;
+      color: var(--text);
     }
 
     .profile-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 5px 10px 5px 5px;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px 4px 4px;
       border-radius: 999px;
-      backdrop-filter: blur(6px);
-      max-width: 48%;
+      max-width: 52%;
     }
 
     .profile-pill img {
-      width: 30px;
-      height: 30px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
       flex-shrink: 0;
     }
 
     .profile-pill span {
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .container {
-      max-width: 520px;
-      margin: -16px auto 0;
-      padding: 0 14px;
-    }
-
+    /* Minimal Card */
     .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px 18px;
-      border: 1px solid var(--slate-200);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 22px 18px;
+      border: 1px solid var(--border);
     }
 
     .hidden {
@@ -124,32 +119,33 @@
     }
 
     .section-title {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      color: var(--slate-900);
-      margin-bottom: 4px;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
 
     .section-desc {
-      font-size: 0.85rem;
-      color: var(--slate-500);
-      margin-bottom: 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      margin-bottom: 20px;
     }
 
     /* Loading */
     .loader-box {
       text-align: center;
-      padding: 44px 16px;
+      padding: 48px 16px;
     }
 
     .spinner {
-      width: 40px;
-      height: 40px;
-      border: 3.5px solid var(--slate-200);
-      border-top-color: var(--jm-red);
+      width: 32px;
+      height: 32px;
+      border: 2.5px solid var(--border);
+      border-top-color: var(--accent);
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 14px;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 12px;
     }
 
     @keyframes spin {
@@ -163,14 +159,14 @@
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--slate-700);
-      margin-bottom: 6px;
+      color: var(--text);
+      margin-bottom: 5px;
     }
 
     label .req {
-      color: var(--jm-red);
+      color: var(--accent);
       margin-left: 2px;
     }
 
@@ -181,40 +177,44 @@
     input[type="date"],
     select {
       width: 100%;
-      padding: 11px 12px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-size: 0.92rem;
       font-family: inherit;
-      color: var(--slate-900);
-      background: #ffffff;
-      border: 1.5px solid var(--slate-300);
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
       appearance: none;
     }
 
     select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
-      padding-right: 36px;
+      padding-right: 34px;
+    }
+
+    input::placeholder {
+      color: #9ca3af;
     }
 
     input:focus,
     select:focus {
       outline: none;
-      border-color: var(--jm-red);
-      box-shadow: 0 0 0 3px rgba(217, 27, 36, 0.12);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.06);
     }
 
     input.is-invalid,
     select.is-invalid {
       border-color: var(--err);
-      background: var(--err-soft);
+      background: var(--err-bg);
     }
 
     .row-2 {
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
 
     .row-2 > div {
@@ -223,13 +223,13 @@
     }
 
     .hint {
-      font-size: 0.76rem;
-      color: var(--slate-500);
-      margin-top: 4px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 5px;
     }
 
     .error-msg {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--err);
       margin-top: 4px;
       display: none;
@@ -239,46 +239,13 @@
       display: block;
     }
 
-    /* Brand Card Grid */
-    .brand-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .brand-card {
-      border: 1.5px solid var(--slate-200);
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--slate-700);
-      background: #ffffff;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      user-select: none;
-    }
-
-    .brand-card:hover {
-      border-color: var(--slate-300);
-      background: var(--slate-100);
-    }
-
-    .brand-card.active {
-      border-color: var(--jm-red);
-      background: var(--jm-red-soft);
-      color: var(--jm-red-dark);
-      box-shadow: 0 0 0 2px rgba(217, 27, 36, 0.12);
-    }
-
     /* Smooth Conditional Section */
     .conditional-panel {
       overflow: hidden;
       max-height: 0;
       opacity: 0;
-      transform: translateY(-6px);
-      transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.3s ease, margin 0.3s ease;
+      transform: translateY(-4px);
+      transition: max-height 0.3s ease, opacity 0.25s ease, transform 0.25s ease, margin 0.25s ease;
       margin-top: 0;
     }
 
@@ -288,34 +255,34 @@
       transform: translateY(0);
       margin-top: 12px;
       padding: 14px;
-      background: var(--slate-100);
-      border-radius: 12px;
-      border: 1px dashed var(--slate-300);
+      background: var(--bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
     }
 
     .bootstrap-box {
       margin-top: 12px;
       padding: 12px;
-      background: var(--warn-soft);
-      border: 1px solid #fcd34d;
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
       border-radius: 10px;
     }
 
     .bootstrap-box label {
-      color: #92400e;
+      color: var(--warn);
     }
 
     /* Buttons */
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease, background 0.2s ease;
+      transition: opacity 0.15s ease, transform 0.1s ease, background 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -323,57 +290,61 @@
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.99);
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--jm-red) 0%, var(--jm-red-dark) 100%);
+      background: var(--accent);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(217, 27, 36, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
     }
 
     .btn-secondary {
-      background: var(--slate-100);
-      color: var(--slate-700);
-      border: 1px solid var(--slate-300);
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
     /* Status & Info Boxes */
     .status-banner {
-      padding: 16px;
-      border-radius: 12px;
+      padding: 14px;
+      border-radius: var(--radius);
       margin-bottom: 16px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: flex-start;
+      font-size: 0.85rem;
     }
 
     .status-banner.pending {
-      background: var(--warn-soft);
+      background: var(--warn-bg);
       border: 1px solid #fde68a;
-      color: #92400e;
+      color: var(--warn);
     }
 
     .status-banner.ok {
-      background: var(--ok-soft);
+      background: var(--ok-bg);
       border: 1px solid #bbf7d0;
-      color: #166534;
+      color: var(--ok);
     }
 
     .status-banner.danger {
-      background: var(--err-soft);
+      background: var(--err-bg);
       border: 1px solid #fecaca;
-      color: #991b1b;
+      color: var(--err);
     }
 
     .status-icon {
-      font-size: 1.4rem;
-      line-height: 1;
+      font-size: 1.2rem;
+      line-height: 1.2;
       flex-shrink: 0;
     }
 
@@ -381,26 +352,30 @@
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 16px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .info-table tr {
-      border-bottom: 1px solid var(--slate-100);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-table tr:last-child {
+      border-bottom: none;
     }
 
     .info-table td {
-      padding: 8px 4px;
+      padding: 9px 2px;
       vertical-align: top;
     }
 
     .info-table td:first-child {
-      color: var(--slate-500);
+      color: var(--text-muted);
       width: 38%;
     }
 
     .info-table td:last-child {
       font-weight: 600;
-      color: var(--slate-900);
+      color: var(--text);
       text-align: right;
     }
 
@@ -408,18 +383,17 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--slate-900);
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
       color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
       font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 999;
       max-width: 90vw;
       text-align: center;
@@ -432,203 +406,199 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div>
-        <div class="brand-title">Jaymart Mobile</div>
-        <div class="brand-sub">ระบบลงทะเบียน &amp; จัดการสิทธิ์พนักงาน</div>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span class="brand-title">Jaymart Mobile</span>
       </div>
       <div id="profilePill" class="profile-pill hidden">
         <img id="profileImg" src="" alt="LINE Profile" />
         <span id="profileName">...</span>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <!-- 1. Loading View -->
-    <section id="viewLoading" class="card loader-box">
-      <div class="spinner"></div>
-      <div style="font-weight: 600; color: var(--slate-700);">กำลังตรวจสอบข้อมูลพนักงาน...</div>
-      <div class="hint" style="margin-top: 6px;">โปรดรอสักครู่ ระบบกำลังเชื่อมต่อ LINE LIFF</div>
-    </section>
+    <main>
+      <!-- 1. Loading View -->
+      <section id="viewLoading" class="card loader-box">
+        <div class="spinner"></div>
+        <div style="font-size: 0.92rem; font-weight: 600;">กำลังตรวจสอบข้อมูล...</div>
+        <div class="hint">โปรดรอสักครู่</div>
+      </section>
 
-    <!-- 2. Error View -->
-    <section id="viewError" class="card hidden">
-      <div class="status-banner danger">
-        <div class="status-icon">⚠️</div>
-        <div>
-          <div style="font-weight: 700;">ไม่สามารถโหลดข้อมูลได้</div>
-          <div id="errorDetail" style="font-size: 0.86rem; margin-top: 4px;">กรุณาเปิดลิงก์นี้ผ่านแอป LINE เท่านั้น</div>
-        </div>
-      </div>
-      <button type="button" id="btnRetry" class="btn btn-secondary">ลองใหม่อีกครั้ง</button>
-    </section>
-
-    <!-- 3. Registration Form View -->
-    <section id="viewRegister" class="card hidden">
-      <h1 class="section-title">ลงทะเบียนพนักงานใหม่</h1>
-      <p class="section-desc">กรุณากรอกข้อมูลให้ครบถ้วน เพื่อส่งให้ Manager ตรวจสอบและเปิดสิทธิ์ Rich Menu</p>
-
-      <form id="registerForm" novalidate>
-        <!-- Brand Select -->
-        <div class="form-group">
-          <label>เลือกแบรนด์ที่สังกัด <span class="req">*</span></label>
-          <div id="brandGrid" class="brand-grid">
-            <div class="brand-card" data-brand="Jaymart">Jaymart</div>
-            <div class="brand-card" data-brand="Samsung">Samsung</div>
-            <div class="brand-card" data-brand="OPPO">OPPO</div>
-            <div class="brand-card" data-brand="VIVO">VIVO</div>
-            <div class="brand-card" data-brand="INFINIX">INFINIX</div>
-            <div class="brand-card" data-brand="REALME">REALME</div>
-            <div class="brand-card" data-brand="XIAOMI">XIAOMI</div>
-            <div class="brand-card" data-brand="AIS">AIS</div>
-            <div class="brand-card" data-brand="TECNO">TECNO</div>
-          </div>
-          <input type="hidden" id="brandInput" value="" />
-          <div id="errBrand" class="error-msg">กรุณาเลือกแบรนด์ที่สังกัด</div>
-        </div>
-
-        <!-- Thai Name 50/50 -->
-        <div class="form-group">
-          <label>ชื่อ - นามสกุล (ภาษาไทยเท่านั้น) <span class="req">*</span></label>
-          <div class="row-2">
-            <div>
-              <input type="text" id="firstNameTH" placeholder="ชื่อจริง (ไทย)" autocomplete="given-name" />
-              <div id="errFirstTH" class="error-msg">กรอกภาษาไทยเท่านั้น</div>
-            </div>
-            <div>
-              <input type="text" id="lastNameTH" placeholder="นามสกุล (ไทย)" autocomplete="family-name" />
-              <div id="errLastTH" class="error-msg">กรอกภาษาไทยเท่านั้น</div>
-            </div>
+      <!-- 2. Error View -->
+      <section id="viewError" class="card hidden">
+        <div class="status-banner danger">
+          <div class="status-icon">⚠️</div>
+          <div>
+            <div style="font-weight: 700;">ไม่สามารถโหลดข้อมูลได้</div>
+            <div id="errorDetail" style="margin-top: 3px;">กรุณาเปิดลิงก์นี้ผ่านแอป LINE เท่านั้น</div>
           </div>
         </div>
+        <button type="button" id="btnRetry" class="btn btn-secondary">ลองใหม่อีกครั้ง</button>
+      </section>
 
-        <!-- English Name 50/50 -->
-        <div class="form-group">
-          <label>ชื่อ - นามสกุล (ภาษาอังกฤษเท่านั้น) <span class="req">*</span></label>
-          <div class="row-2">
-            <div>
-              <input type="text" id="firstNameEN" placeholder="First Name (EN)" />
-              <div id="errFirstEN" class="error-msg">กรอกภาษาอังกฤษเท่านั้น</div>
-            </div>
-            <div>
-              <input type="text" id="lastNameEN" placeholder="Last Name (EN)" />
-              <div id="errLastEN" class="error-msg">กรอกภาษาอังกฤษเท่านั้น</div>
-            </div>
-          </div>
-        </div>
+      <!-- 3. Registration Form View -->
+      <section id="viewRegister" class="card hidden">
+        <h1 class="section-title">ลงทะเบียนพนักงาน</h1>
+        <p class="section-desc">กรอกข้อมูลให้ครบถ้วนเพื่อขออนุมัติสิทธิ์ใช้งาน</p>
 
-        <!-- Nickname Thai Only -->
-        <div class="form-group">
-          <label for="nicknameTH">ชื่อเล่น (ภาษาไทยเท่านั้น) <span class="req">*</span></label>
-          <input type="text" id="nicknameTH" placeholder="เช่น นิว, ป๊อป, บิว" />
-          <div id="errNickname" class="error-msg">กรุณากรอกชื่อเล่นเป็นภาษาไทยเท่านั้น (ห้ามตัวเลข/อังกฤษ)</div>
-        </div>
-
-        <!-- Phone -->
-        <div class="form-group">
-          <label for="phone">เบอร์โทรศัพท์ (10 หลัก ขึ้นต้นด้วย 0) <span class="req">*</span></label>
-          <input type="tel" id="phone" maxlength="10" inputmode="numeric" placeholder="0812345678" />
-          <div id="errPhone" class="error-msg">กรุณากรอกเบอร์โทร 10 หลัก ขึ้นต้นด้วย 0</div>
-        </div>
-
-        <!-- Email -->
-        <div class="form-group">
-          <label for="email">อีเมล <span class="req">*</span></label>
-          <input type="email" id="email" placeholder="example@email.com" autocomplete="email" />
-          <div id="errEmail" class="error-msg">รูปแบบอีเมลไม่ถูกต้อง</div>
-        </div>
-
-        <!-- Conditional Jaymart Panel -->
-        <div id="jaymartPanel" class="conditional-panel">
+        <form id="registerForm" novalidate>
+          <!-- Brand Dropdown -->
           <div class="form-group">
-            <label for="positionSelect">ตำแหน่งงาน (เฉพาะ Jaymart) <span class="req">*</span></label>
-            <select id="positionSelect">
-              <option value="">-- เลือกตำแหน่ง --</option>
-              <option value="Admin" id="optAdmin">Admin (จำกัด 1 บัญชี / อนุมัติอัตโนมัติ)</option>
-              <option value="Manager">Manager</option>
-              <option value="Sale1">Sale1</option>
-              <option value="Sale2">Sale2</option>
-              <option value="Apple Expert">Apple Expert</option>
+            <label for="brandSelect">แบรนด์ที่สังกัด <span class="req">*</span></label>
+            <select id="brandSelect">
+              <option value="">-- เลือกแบรนด์ที่สังกัด --</option>
+              <option value="Jaymart">Jaymart</option>
+              <option value="Samsung">Samsung</option>
+              <option value="OPPO">OPPO</option>
+              <option value="VIVO">VIVO</option>
+              <option value="INFINIX">INFINIX</option>
+              <option value="REALME">REALME</option>
+              <option value="XIAOMI">XIAOMI</option>
+              <option value="AIS">AIS</option>
+              <option value="TECNO">TECNO</option>
             </select>
-            <div id="adminAutoNote" class="hint hidden" style="color: var(--ok); font-weight: 600;">✓ ตำแหน่ง Admin ไม่ต้องกรอกรหัสลับ ระบบอนุมัติเข้าใช้งานให้อัตโนมัติทันที</div>
-            <div id="errPosition" class="error-msg">กรุณาเลือกตำแหน่งงาน</div>
+            <div id="errBrand" class="error-msg">กรุณาเลือกแบรนด์ที่สังกัด</div>
           </div>
 
-          <div class="form-group" style="margin-bottom: 0;">
-            <label for="employeeId">รหัสพนักงาน Jaymart <span class="req">*</span></label>
-            <input type="text" id="employeeId" placeholder="กรอกรหัสพนักงาน (ห้ามซ้ำ)" />
-            <div id="errEmployeeId" class="error-msg">กรุณากรอกรหัสพนักงาน</div>
+          <!-- Thai Name 50/50 -->
+          <div class="form-group">
+            <label>ชื่อ - นามสกุล (ภาษาไทย) <span class="req">*</span></label>
+            <div class="row-2">
+              <div>
+                <input type="text" id="firstNameTH" placeholder="ชื่อจริง" autocomplete="given-name" />
+                <div id="errFirstTH" class="error-msg">ภาษาไทยเท่านั้น</div>
+              </div>
+              <div>
+                <input type="text" id="lastNameTH" placeholder="นามสกุล" autocomplete="family-name" />
+                <div id="errLastTH" class="error-msg">ภาษาไทยเท่านั้น</div>
+              </div>
+            </div>
           </div>
 
-          <!-- Bootstrap Manager Key (Shown only if 0 active managers & Manager selected) -->
-          <div id="bootstrapBox" class="bootstrap-box hidden">
-            <label for="bootstrapKey">รหัสลับตั้งต้นแอดมิน (Admin Bootstrap Key) <span class="req">*</span></label>
-            <input type="password" id="bootstrapKey" placeholder="กรอกรหัสลับสำหรับ Manager คนแรก" />
-            <div class="hint" style="color: #92400e;">ระบบยังไม่มี Manager ที่ Active — หากกรอกรหัสลับถูกต้อง ระบบจะอนุมัติสิทธิ์ให้ทันที</div>
-            <div id="errBootstrap" class="error-msg">กรุณากรอกรหัสลับตั้งต้นแอดมิน</div>
+          <!-- English Name 50/50 -->
+          <div class="form-group">
+            <label>ชื่อ - นามสกุล (ภาษาอังกฤษ) <span class="req">*</span></label>
+            <div class="row-2">
+              <div>
+                <input type="text" id="firstNameEN" placeholder="First Name" />
+                <div id="errFirstEN" class="error-msg">ภาษาอังกฤษเท่านั้น</div>
+              </div>
+              <div>
+                <input type="text" id="lastNameEN" placeholder="Last Name" />
+                <div id="errLastEN" class="error-msg">ภาษาอังกฤษเท่านั้น</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nickname Thai Only -->
+          <div class="form-group">
+            <label for="nicknameTH">ชื่อเล่น (ภาษาไทย) <span class="req">*</span></label>
+            <input type="text" id="nicknameTH" placeholder="เช่น นิว, ป๊อป" />
+            <div id="errNickname" class="error-msg">กรอกชื่อเล่นภาษาไทยเท่านั้น</div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone">เบอร์โทรศัพท์ <span class="req">*</span></label>
+            <input type="tel" id="phone" maxlength="10" inputmode="numeric" placeholder="0812345678" />
+            <div id="errPhone" class="error-msg">ตัวเลข 10 หลัก ขึ้นต้นด้วย 0</div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">อีเมล <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="example@email.com" autocomplete="email" />
+            <div id="errEmail" class="error-msg">รูปแบบอีเมลไม่ถูกต้อง</div>
+          </div>
+
+          <!-- Conditional Jaymart Panel -->
+          <div id="jaymartPanel" class="conditional-panel">
+            <div class="form-group">
+              <label for="positionSelect">ตำแหน่งงาน (Jaymart) <span class="req">*</span></label>
+              <select id="positionSelect">
+                <option value="">-- เลือกตำแหน่ง --</option>
+                <option value="Admin" id="optAdmin">Admin (จำกัด 1 บัญชี / อนุมัติอัตโนมัติ)</option>
+                <option value="Manager">Manager</option>
+                <option value="Sale1">Sale1</option>
+                <option value="Sale2">Sale2</option>
+                <option value="Apple Expert">Apple Expert</option>
+              </select>
+              <div id="adminAutoNote" class="hint hidden" style="color: var(--ok); font-weight: 600;">✓ ตำแหน่ง Admin ไม่ต้องกรอกรหัสลับ ระบบอนุมัติอัตโนมัติทันที</div>
+              <div id="errPosition" class="error-msg">กรุณาเลือกตำแหน่งงาน</div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="employeeId">รหัสพนักงาน Jaymart <span class="req">*</span></label>
+              <input type="text" id="employeeId" placeholder="กรอกรหัสพนักงาน" />
+              <div id="errEmployeeId" class="error-msg">กรุณากรอกรหัสพนักงาน</div>
+            </div>
+
+            <!-- Bootstrap Manager Key -->
+            <div id="bootstrapBox" class="bootstrap-box hidden">
+              <label for="bootstrapKey">รหัสลับตั้งต้นแอดมิน (Bootstrap Key) <span class="req">*</span></label>
+              <input type="password" id="bootstrapKey" placeholder="รหัสลับสำหรับ Manager คนแรก" />
+              <div class="hint" style="color: var(--warn);">ยังไม่มี Manager ในระบบ — กรอกรหัสลับเพื่ออนุมัติสิทธิ์ทันที</div>
+              <div id="errBootstrap" class="error-msg">กรุณากรอกรหัสลับ</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button type="submit" id="btnSubmitReg" class="btn btn-primary">ส่งข้อมูลลงทะเบียน</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 4. Pending Approval View -->
+      <section id="viewPending" class="card hidden">
+        <div class="status-banner pending">
+          <div class="status-icon">⏳</div>
+          <div>
+            <div style="font-weight: 700;">รอ Manager อนุมัติการเข้าใช้งาน</div>
+            <div style="margin-top: 3px;">ส่งคำขอไปยังแชทของ Manager แล้ว ไม่สามารถส่งซ้ำได้</div>
           </div>
         </div>
 
-        <div style="margin-top: 20px;">
-          <button type="submit" id="btnSubmitReg" class="btn btn-primary">ส่งข้อมูลลงทะเบียน</button>
+        <table class="info-table" id="pendingInfoTable"></table>
+        <button type="button" id="btnClosePending" class="btn btn-secondary">ปิดหน้าต่าง</button>
+      </section>
+
+      <!-- 5. Resign View -->
+      <section id="viewResign" class="card hidden">
+        <h1 class="section-title">แจ้งความประสงค์ลาออก</h1>
+        <p class="section-desc">ตรวจสอบข้อมูลและเลือกวันที่มีผลลาออก</p>
+
+        <div id="resignStatusBanner" class="status-banner hidden"></div>
+
+        <table class="info-table" id="resignInfoTable"></table>
+
+        <form id="resignForm" novalidate>
+          <div class="form-group">
+            <label for="resignDate">วันที่มีผลลาออก (Effective Date) <span class="req">*</span></label>
+            <input type="date" id="resignDate" />
+            <div class="hint">เลือกได้ตั้งแต่วันนี้เป็นต้นไป ระบบจะรีเซ็ตสิทธิ์ในคืนหลังวันที่มีผล</div>
+            <div id="errResignDate" class="error-msg">กรุณาเลือกวันที่ที่ไม่ย้อนหลัง</div>
+          </div>
+
+          <button type="submit" id="btnSubmitResign" class="btn btn-primary">ยืนยันการแจ้งลาออก</button>
+        </form>
+
+        <div id="resignLockedActions" class="hidden">
+          <button type="button" id="btnCloseResign" class="btn btn-secondary">ปิดหน้าต่าง</button>
         </div>
-      </form>
-    </section>
-
-    <!-- 4. Pending Approval View -->
-    <section id="viewPending" class="card hidden">
-      <div class="status-banner pending">
-        <div class="status-icon">⏳</div>
-        <div>
-          <div style="font-weight: 700;">อยู่ระหว่างรอ Manager อนุมัติการเข้าใช้งาน</div>
-          <div style="font-size: 0.85rem; margin-top: 4px;">ระบบได้ส่งคำขอของคุณไปยังแชทส่วนตัวของ Manager แล้ว กรุณารอการยืนยัน (ไม่สามารถส่งคำขอซ้ำได้)</div>
-        </div>
-      </div>
-
-      <table class="info-table" id="pendingInfoTable"></table>
-      <button type="button" id="btnClosePending" class="btn btn-secondary">ปิดหน้าต่างนี้</button>
-    </section>
-
-    <!-- 5. Resign View (Active / Resign_Pending / Resign_Approved) -->
-    <section id="viewResign" class="card hidden">
-      <h1 class="section-title">แจ้งความประสงค์ลาออก</h1>
-      <p class="section-desc">ตรวจสอบข้อมูลพนักงานและกำหนดวันที่มีผลลาออก (Effective Date)</p>
-
-      <div id="resignStatusBanner" class="status-banner hidden"></div>
-
-      <table class="info-table" id="resignInfoTable"></table>
-
-      <form id="resignForm" novalidate>
-        <div class="form-group">
-          <label for="resignDate">วันที่มีผลลาออก (Effective Date) <span class="req">*</span></label>
-          <input type="date" id="resignDate" />
-          <div class="hint">เลือกได้ตั้งแต่วันนี้เป็นต้นไป ระบบจะรีเซ็ตสิทธิ์และลบข้อมูลอัตโนมัติในคืนหลังวันที่มีผล</div>
-          <div id="errResignDate" class="error-msg">กรุณาเลือกวันที่ลาออกที่ไม่ย้อนหลัง</div>
-        </div>
-
-        <button type="submit" id="btnSubmitResign" class="btn btn-primary">ยืนยันการแจ้งลาออก</button>
-      </form>
-
-      <div id="resignLockedActions" class="hidden">
-        <button type="button" id="btnCloseResign" class="btn btn-secondary">ปิดหน้าต่างนี้</button>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    // =========================================================================
-    // CONFIGURATION — แก้ไขค่า 2 ตัวนี้ก่อนอัปโหลดขึ้น GitHub Pages
-    // =========================================================================
     const APP_CONFIG = {
       LIFF_ID: '2012891360-NNdOkJRc',
       GAS_WEBAPP_URL: 'https://script.google.com/macros/s/AKfycbx1NB75Aoogj0pBN1am2tYe9QYKZ6ZxjV7xRQGmxUcpC743Xb1FnakEkKS7o_OtDV5V/exec'
     };
 
-    // Global state
     let state = {
       idToken: '',
       profile: null,
@@ -637,13 +607,11 @@
       staff: null
     };
 
-    // Regex Validators
     const RE_THAI = /^[ก-๙\s]+$/;
     const RE_ENG = /^[A-Za-z\s]+$/;
     const RE_PHONE = /^0\d{9}$/;
     const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    // DOM Helpers
     const $ = (id) => document.getElementById(id);
 
     function showView(viewId) {
@@ -676,7 +644,6 @@
       return `${yyyy}-${mm}-${dd}`;
     }
 
-    // Call GAS Web App using text/plain to avoid CORS preflight
     async function callApi(action, payload = {}) {
       const response = await fetch(APP_CONFIG.GAS_WEBAPP_URL, {
         method: 'POST',
@@ -695,6 +662,14 @@
         throw new Error(data.error || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์');
       }
       return data;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function renderStaffTable(tableEl, staff) {
@@ -716,15 +691,6 @@
         .join('');
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // Initialize LIFF & Check User Status
     async function initApp() {
       showView('viewLoading');
       try {
@@ -746,12 +712,10 @@
         state.profile = profile;
         state.idToken = idToken;
 
-        // Show profile pill
         if (profile.pictureUrl) $('profileImg').src = profile.pictureUrl;
         $('profileName').textContent = profile.displayName || 'LINE User';
         $('profilePill').classList.remove('hidden');
 
-        // Check registration status from GAS
         const res = await callApi('check_status', {
           displayName: profile.displayName || ''
         });
@@ -798,29 +762,8 @@
       showView('viewRegister');
     }
 
-    // Registration UI Handlers
+    let registerBound = false;
     function setupRegisterForm() {
-      const brandCards = document.querySelectorAll('.brand-card');
-      brandCards.forEach((card) => {
-        card.addEventListener('click', () => {
-          brandCards.forEach((c) => c.classList.remove('active'));
-          card.classList.add('active');
-          const brand = card.dataset.brand;
-          $('brandInput').value = brand;
-          setFieldError(null, $('errBrand'), false);
-
-          const isJaymart = brand === 'Jaymart';
-          $('jaymartPanel').classList.toggle('open', isJaymart);
-          if (!isJaymart) {
-            $('positionSelect').value = '';
-            $('employeeId').value = '';
-            $('bootstrapKey').value = '';
-            $('bootstrapBox').classList.add('hidden');
-          }
-          toggleBootstrapField();
-        });
-      });
-
       const optAdmin = $('optAdmin');
       if (optAdmin) {
         optAdmin.disabled = state.hasAdmin;
@@ -828,22 +771,41 @@
           ? 'Admin (มีผู้ลงทะเบียนครบ 1 บัญชีแล้ว)'
           : 'Admin (จำกัด 1 บัญชี / อนุมัติอัตโนมัติ)';
       }
+
+      if (registerBound) return;
+      registerBound = true;
+
+      $('brandSelect').addEventListener('change', () => {
+        const brand = $('brandSelect').value;
+        setFieldError($('brandSelect'), $('errBrand'), false);
+
+        const isJaymart = brand === 'Jaymart';
+        $('jaymartPanel').classList.toggle('open', isJaymart);
+        if (!isJaymart) {
+          $('positionSelect').value = '';
+          $('employeeId').value = '';
+          $('bootstrapKey').value = '';
+          $('bootstrapBox').classList.add('hidden');
+          $('adminAutoNote').classList.add('hidden');
+        }
+        toggleBootstrapField();
+      });
+
       $('positionSelect').addEventListener('change', toggleBootstrapField);
     }
 
     function toggleBootstrapField() {
-      const isJaymart = $('brandInput').value === 'Jaymart';
+      const isJaymart = $('brandSelect').value === 'Jaymart';
       const pos = $('positionSelect').value;
       const needBootstrap = isJaymart && pos === 'Manager' && !state.hasActiveManager;
       $('bootstrapBox').classList.toggle('hidden', !needBootstrap);
       $('adminAutoNote').classList.toggle('hidden', !(isJaymart && pos === 'Admin'));
     }
 
-    // Submit Registration
     $('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const brand = $('brandInput').value.trim();
+      const brand = $('brandSelect').value.trim();
       const firstNameTH = $('firstNameTH').value.trim();
       const lastNameTH = $('lastNameTH').value.trim();
       const firstNameEN = $('firstNameEN').value.trim();
@@ -858,10 +820,10 @@
       let valid = true;
 
       if (!brand) {
-        setFieldError(null, $('errBrand'), true);
+        setFieldError($('brandSelect'), $('errBrand'), true);
         valid = false;
       } else {
-        setFieldError(null, $('errBrand'), false);
+        setFieldError($('brandSelect'), $('errBrand'), false);
       }
 
       if (!firstNameTH || !RE_THAI.test(firstNameTH)) {
@@ -937,7 +899,7 @@
       }
 
       if (!valid) {
-        showToast('กรุณาตรวจสอบข้อมูลที่กรอกให้ครบถ้วนและถูกต้อง');
+        showToast('กรุณาตรวจสอบข้อมูลที่กรอกให้ครบถ้วน');
         return;
       }
 
@@ -979,7 +941,6 @@
       }
     });
 
-    // Resign View Setup
     function setupResignView(staff) {
       renderStaffTable($('resignInfoTable'), staff);
       const todayISO = getTodayBangkokISO();
@@ -992,13 +953,13 @@
 
       if (staff.Status === 'Resign_Pending') {
         banner.className = 'status-banner pending';
-        banner.innerHTML = `<div class="status-icon">⏳</div><div><strong>สถานะ: รอการอนุมัติการลาออก</strong><div style="font-size:0.85rem;margin-top:4px;">วันที่มีผลลาออกที่แจ้งไว้: <strong>${escapeHtml(staff.Resign_Date)}</strong></div></div>`;
+        banner.innerHTML = `<div class="status-icon">⏳</div><div><strong>สถานะ: รอการอนุมัติการลาออก</strong><div style="margin-top:3px;">วันที่มีผลลาออก: <strong>${escapeHtml(staff.Resign_Date)}</strong></div></div>`;
         banner.classList.remove('hidden');
         form.classList.add('hidden');
         lockedActions.classList.remove('hidden');
       } else if (staff.Status === 'Resign_Approved') {
         banner.className = 'status-banner ok';
-        banner.innerHTML = `<div class="status-icon">✅</div><div><strong>สถานะ: อนุมัติการลาออกแล้ว</strong><div style="font-size:0.85rem;margin-top:4px;">ระบบจะเปิดใช้งานได้จนถึงวันที่ <strong>${escapeHtml(staff.Resign_Date)}</strong> และรีเซ็ตสิทธิ์อัตโนมัติในวันถัดไป</div></div>`;
+        banner.innerHTML = `<div class="status-icon">✅</div><div><strong>สถานะ: อนุมัติการลาออกแล้ว</strong><div style="margin-top:3px;">ใช้งานได้จนถึงวันที่ <strong>${escapeHtml(staff.Resign_Date)}</strong></div></div>`;
         banner.classList.remove('hidden');
         form.classList.add('hidden');
         lockedActions.classList.remove('hidden');
@@ -1010,7 +971,6 @@
       }
     }
 
-    // Submit Resignation
     $('resignForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const resignDate = $('resignDate').value;
@@ -1025,7 +985,7 @@
 
       const btn = $('btnSubmitResign');
       btn.disabled = true;
-      btn.textContent = 'กำลังส่งคำขอลาออก...';
+      btn.textContent = 'กำลังส่งคำขอ...';
 
       try {
         const res = await callApi('resign', { resignDate });
@@ -1040,7 +1000,6 @@
       }
     });
 
-    // Close & Retry buttons
     function closeLiffWindow() {
       if (liff.isInClient()) {
         liff.closeWindow();
